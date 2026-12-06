@@ -4,6 +4,12 @@ An open-source, 100% on-device iOS 3D scanner and 3D-printing studio built with 
 
 No subscriptions, no cloud uploads, no watermarks — scan physical parts with LiDAR + photogrammetry, repair and prepare them right on your phone, and export slicer-ready **3MF / STL / OBJ** or **1:1 mm 2D CAD SVG / DXF** profiles.
 
+<p align="center">
+  <img src="docs/screenshots/studio-textured-smooth.jpg" alt="Textured Smooth Studio View" width="260" />
+  <img src="docs/screenshots/studio-print-mesh.jpg" alt="Print Mesh on Build Plate" width="260" />
+  <img src="docs/screenshots/ar-quicklook.jpg" alt="1:1 AR Quick Look Preview" width="260" />
+</p>
+
 ---
 
 ## Features
