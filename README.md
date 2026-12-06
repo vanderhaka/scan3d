@@ -40,8 +40,8 @@ No subscriptions, no cloud uploads, no watermarks — scan physical parts with L
 
 ```bash
 # 1. Clone the repository
-git clone <your-repo-url>
-cd 3d-scan-app
+git clone https://github.com/vanderhaka/scan3d.git
+cd scan3d
 
 # 2. Configure local signing (gitignored)
 cp Config/Local.xcconfig.example Config/Local.xcconfig

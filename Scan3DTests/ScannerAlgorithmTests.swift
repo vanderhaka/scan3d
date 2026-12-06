@@ -301,4 +301,51 @@ struct ScannerAlgorithmTests {
         #expect(engine.coveredSectorCount == CaptureMotionEngine.sectorCount)
         #expect(abs(engine.coverageFraction - 1.0) < 1e-6)
     }
+
+    // MARK: - 5. De-Spike & UV-Preserving Textured Mesh Polisher
+
+    @Test func despikeAndTexturedPolisherRemoveStretchedFinsAndSubdivideWithUVs() throws {
+        // Build a 10×10 dense grid (200 triangles) + a stretched sliver fin & spike sticking out 35 mm.
+        let n = 10
+        var verts: [SIMD3<Float>] = []
+        var uvs: [SIMD2<Float>] = []
+        for iy in 0...n {
+            for ix in 0...n {
+                let jitter: Float = (ix > 0 && ix < n && iy > 0 && iy < n) ? (((ix + iy) % 2 == 0) ? 0.35 : -0.35) : 0
+                verts.append(SIMD3(Float(ix) * 2.0, Float(iy) * 2.0, jitter))
+                uvs.append(SIMD2(Float(ix) / Float(n), Float(iy) / Float(n)))
+            }
+        }
+        var tris: [SIMD3<UInt32>] = []
+        let stride = n + 1
+        for iy in 0..<n {
+            for ix in 0..<n {
+                let a = UInt32(iy * stride + ix), b = a + 1, c = a + UInt32(stride), d = c + 1
+                tris.append(SIMD3(a, b, d))
+                tris.append(SIMD3(a, d, c))
+            }
+        }
+        // Attach a long ugly stretched boundary fin sticking 35 mm off the edge!
+        let finTip = UInt32(verts.count)
+        verts.append(SIMD3(10.0, -35.0, -5.0))
+        uvs.append(SIMD2(0.5, 0.0))
+        tris.append(SIMD3(4, 5, finTip))
+
+        let rawMesh = PrintMesh(vertices: verts, triangles: tris, isZUp: true)
+        let despiked = rawMesh.removingSpikesAndThinFins()
+        #expect(despiked.triangles.count == 200) // stretched boundary fin stripped cleanly!
+        #expect(despiked.boundingBox.min.y > -1.0)
+
+        // Also test UV-preserving TexturedMeshPolisher: strips fin, bilateral smooths, and 4× Loop subdivides!
+        var flatIdx: [UInt32] = []
+        for tr in tris { flatIdx.append(tr.x); flatIdx.append(tr.y); flatIdx.append(tr.z) }
+        let polished = try #require(TexturedMeshPolisher.polishPart(
+            .init(positions: verts, uvs: uvs, indices: flatIdx),
+            subdivide: true
+        ))
+        #expect(polished.indices.count == 200 * 4 * 3) // 200 kept tris × 4 Loop sub-tris × 3 indices!
+        let polishedUVs = try #require(polished.uvs)
+        #expect(polishedUVs.count == polished.positions.count)
+        #expect(polishedUVs.allSatisfy { $0.x >= -0.01 && $0.x <= 1.01 && $0.y >= -0.01 && $0.y <= 1.01 })
+    }
 }

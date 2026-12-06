@@ -97,15 +97,17 @@ extension PrintMesh {
     }
 
     func bilateralDenoised(level: SmoothingLevel) -> PrintMesh {
+        // Tuned for real photogrammetry scans: noisy facets wobble 15°–35° (||n_i - n_j|| ≈ 0.26–0.60),
+        // while true hard corners (>60°, ||n_i - n_j|| > 1.0) remain sharp and locked.
         switch level {
         case .off:
             return self
         case .light:
-            return bilateralDenoised(normalIterations: 4, vertexIterations: 4, sigmaRange: 0.25)
+            return bilateralDenoised(normalIterations: 8, vertexIterations: 6, sigmaRange: 0.48)
         case .medium:
-            return bilateralDenoised(normalIterations: 8, vertexIterations: 6, sigmaRange: 0.34)
+            return bilateralDenoised(normalIterations: 14, vertexIterations: 9, sigmaRange: 0.64)
         case .strong:
-            return bilateralDenoised(normalIterations: 14, vertexIterations: 9, sigmaRange: 0.44)
+            return bilateralDenoised(normalIterations: 20, vertexIterations: 12, sigmaRange: 0.80)
         }
     }
 

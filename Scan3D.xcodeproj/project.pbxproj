@@ -30,6 +30,7 @@
 		A53E8DB471207AD2A05936AE /* ScanLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D34E80A15F12FC4A7ED5FC18 /* ScanLibraryView.swift */; };
 		B6F679696A9DA959E974C91F /* CaptureMotionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96C377AFBF42E552245CD846 /* CaptureMotionEngine.swift */; };
 		BAA3FFA00F2914F40847AE43 /* ScanResolution.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED7877D34FB6D87EB753F43D /* ScanResolution.swift */; };
+		C6A5DF453759CB8C122F93B8 /* TexturedMeshPolisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EF312EEDC0644646FB6ACDB /* TexturedMeshPolisher.swift */; };
 		C7ECC1FA935D41127666AEE5 /* LICENSE.md in Resources */ = {isa = PBXBuildFile; fileRef = 8E51D8DC1B062339A53B70C2 /* LICENSE.md */; };
 		C9C4BFCDC40C7FC7C00BA319 /* ScanActionStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 067D2744CB1C172847FECC19 /* ScanActionStyle.swift */; };
 		CFD852F9FD2C7AF923D0EC9A /* PrintMeshRepair.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE05E12914F7B981E0D9C014 /* PrintMeshRepair.swift */; };
@@ -64,6 +65,7 @@
 		3940376BC93BE48E10FA1BA2 /* Scan3D.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Scan3D.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3A494AC93B263D776FDA4ED6 /* LiDARMeshScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARMeshScanView.swift; sourceTree = "<group>"; };
 		3EB687BBD785B2F0F50B044D /* PrintMeshAdvanced.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintMeshAdvanced.swift; sourceTree = "<group>"; };
+		3EF312EEDC0644646FB6ACDB /* TexturedMeshPolisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TexturedMeshPolisher.swift; sourceTree = "<group>"; };
 		580719272048DD6185A1B044 /* Scan3DApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scan3DApp.swift; sourceTree = "<group>"; };
 		8C32E0E71C35BA94E2F3E67A /* ScanLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanLibraryTests.swift; sourceTree = "<group>"; };
 		8E51D8DC1B062339A53B70C2 /* LICENSE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = LICENSE.md; sourceTree = "<group>"; };
@@ -131,6 +133,7 @@
 				F6659A8A6250F2B4B0C2767C /* ScanPreviewView.swift */,
 				ED7877D34FB6D87EB753F43D /* ScanResolution.swift */,
 				3705A551FFB331BBD08068A8 /* TextureColorSampler.swift */,
+				3EF312EEDC0644646FB6ACDB /* TexturedMeshPolisher.swift */,
 				AEF67FABC1FB25F6BE8B6BBF /* ThreeMFEncoder.swift */,
 				196CA439C9E0E8179A0BB50C /* TSDFVolumeEngine.swift */,
 				9B0BB97F0CA8D4938237F072 /* Vendor */,
@@ -319,6 +322,7 @@
 				BAA3FFA00F2914F40847AE43 /* ScanResolution.swift in Sources */,
 				2D09C175148E5C71AE3210A5 /* TSDFVolumeEngine.swift in Sources */,
 				8E4D9791DD85B7429F625600 /* TextureColorSampler.swift in Sources */,
+				C6A5DF453759CB8C122F93B8 /* TexturedMeshPolisher.swift in Sources */,
 				2BF9AF4E8088A338A5712E8D /* ThreeMFEncoder.swift in Sources */,
 				642020D22526A0903531A936 /* allocator.cpp in Sources */,
 				8C4DB9A45D0E7B54E50B9C28 /* simplifier.cpp in Sources */,

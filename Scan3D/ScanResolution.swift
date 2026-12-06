@@ -25,13 +25,14 @@ enum CaptureDetail: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// Keep over-capture disabled for on-device iOS reconstruction so disk I/O stays fast.
+    /// Enable over-capture on High Detail for denser angular coverage on dark/smooth objects.
     var isOverCaptureEnabled: Bool {
-        false
+        self == .high
     }
 
+    /// Use high feature sensitivity on Standard & High Detail so dark/matte surfaces (e.g. black plastic) align cleanly.
     var usesHighFeatureSensitivity: Bool {
-        self == .high
+        self != .fast
     }
 
     var minimumShots: Int {
@@ -174,16 +175,16 @@ enum AutoPrintPreset: String, CaseIterable, Identifiable, Sendable {
 
     var subtitle: String {
         switch self {
-        case .fdmStandard: "0.08 mm QEM · Smooth curves · Holes closed"
-        case .resinFine: "Full mesh · Max detail · Holes closed"
-        case .quickDraft: "0.35 mm QEM · Lighter mesh · Light smooth"
+        case .fdmStandard: "4× Smooth curves · De-spiked · Bilateral"
+        case .resinFine: "4× Smooth curves · Full mesh · Crisp edges"
+        case .quickDraft: "0.35 mm QEM · Lighter mesh · Smooth"
         case .rawOriginal: "Unmodified scan geometry · Full triangles"
         }
     }
 
     var resolution: PrintResolution {
         switch self {
-        case .fdmStandard: .toleranceMM(0.08)
+        case .fdmStandard: .toleranceMM(0.06)
         case .resinFine: .original
         case .quickDraft: .toleranceMM(0.35)
         case .rawOriginal: .original
@@ -198,10 +199,16 @@ enum AutoPrintPreset: String, CaseIterable, Identifiable, Sendable {
         self != .rawOriginal
     }
 
+    var subdivideSmooth: Bool {
+        self == .fdmStandard || self == .resinFine
+    }
+
     var smoothing: SmoothingLevel {
         switch self {
-        case .fdmStandard, .quickDraft: .light
-        case .resinFine, .rawOriginal: .off
+        case .fdmStandard: .medium
+        case .resinFine: .light
+        case .quickDraft: .light
+        case .rawOriginal: .off
         }
     }
 }
@@ -234,13 +241,13 @@ enum SymmetryMode: String, CaseIterable, Identifiable, Sendable {
 }
 
 struct PrintPrepOptions: Equatable, Hashable, Sendable {
-    var resolution: PrintResolution = .toleranceMM(0.08)
+    var resolution: PrintResolution = .toleranceMM(0.06)
     var scale: Float = 1.0
     var removeFloatingDebris: Bool = true
     var fillOpenHoles: Bool = true
     var flatBaseCutMM: Float = 0.0
-    var smoothing: SmoothingLevel = .light
-    var subdivideSmooth: Bool = false
+    var smoothing: SmoothingLevel = .medium
+    var subdivideSmooth: Bool = true
     var embossReliefMM: Float = 0.0
     var autoOrient: Bool = false
     var symmetry: SymmetryMode = .none

@@ -99,6 +99,131 @@ extension PrintMesh {
         return PrintMesh(vertices: outVerts, triangles: outTris, isZUp: isZUp)
     }
 
+    /// Removes photogrammetry spikes, stretched table-shadow webs, and razor-thin double-sided fins
+    /// (like dark underside skirts under arched parts), then clamps protruding spike outlier vertices.
+    func removingSpikesAndThinFins() -> PrintMesh {
+        // Skip synthetic/low-poly CAD primitives (e.g. 12-triangle test cubes).
+        guard triangles.count >= 120, !vertices.isEmpty else { return self }
+
+        // 1. Estimate median edge length across the mesh.
+        var edgeLengths: [Float] = []
+        edgeLengths.reserveCapacity(min(triangles.count * 3, 60_000))
+        let step = max(1, triangles.count / 20_000)
+        for ti in Swift.stride(from: 0, to: triangles.count, by: step) {
+            let tri = triangles[ti]
+            let a = vertices[Int(tri.x)], b = vertices[Int(tri.y)], c = vertices[Int(tri.z)]
+            edgeLengths.append(simd_distance(a, b))
+            edgeLengths.append(simd_distance(b, c))
+            edgeLengths.append(simd_distance(c, a))
+        }
+        guard !edgeLengths.isEmpty else { return self }
+        edgeLengths.sort()
+        let medEdge = max(0.25, edgeLengths[edgeLengths.count / 2])
+
+        // 2. Compute face normals & edge-to-face adjacency to detect boundary edges and >138° razor fins.
+        var faceNormals = [SIMD3<Float>](repeating: SIMD3(0, 0, 1), count: triangles.count)
+        var edgeFaces: [UInt64: [Int]] = [:]
+        edgeFaces.reserveCapacity(triangles.count * 2)
+
+        @inline(__always)
+        func eKey(_ u: UInt32, _ v: UInt32) -> UInt64 {
+            let lo = min(u, v), hi = max(u, v)
+            return (UInt64(lo) << 32) | UInt64(hi)
+        }
+
+        for (fi, tri) in triangles.enumerated() {
+            let a = vertices[Int(tri.x)], b = vertices[Int(tri.y)], c = vertices[Int(tri.z)]
+            let cr = simd_cross(b - a, c - a)
+            let len = simd_length(cr)
+            if len.isFinite && len > 1e-10 {
+                faceNormals[fi] = cr / len
+            }
+            edgeFaces[eKey(tri.x, tri.y), default: []].append(fi)
+            edgeFaces[eKey(tri.y, tri.z), default: []].append(fi)
+            edgeFaces[eKey(tri.z, tri.x), default: []].append(fi)
+        }
+
+        // 3. Strip stretched sliver triangles and razor-thin double-sided fins.
+        let longEdgeCutoff = medEdge * 4.5
+        var keepTri = [Bool](repeating: true, count: triangles.count)
+        var strippedCount = 0
+
+        for (fi, tri) in triangles.enumerated() {
+            let a = vertices[Int(tri.x)], b = vertices[Int(tri.y)], c = vertices[Int(tri.z)]
+            let e0 = simd_distance(a, b), e1 = simd_distance(b, c), e2 = simd_distance(c, a)
+            let maxE = max(e0, max(e1, e2))
+            let area2 = simd_length(simd_cross(b - a, c - a))
+            let altitude = maxE > 1e-7 ? (area2 / maxE) : 0
+            let aspect = altitude > 1e-7 ? (maxE / altitude) : 999.0
+
+            // Check whether this triangle touches an open boundary or a folded (>138°) razor-thin fin edge.
+            let keys = [eKey(tri.x, tri.y), eKey(tri.y, tri.z), eKey(tri.z, tri.x)]
+            var isBoundaryOrRazorFin = false
+            let nSelf = faceNormals[fi]
+            for k in keys {
+                guard let nbrs = edgeFaces[k] else { continue }
+                if nbrs.count == 1 || nbrs.count > 2 {
+                    isBoundaryOrRazorFin = true
+                    break
+                }
+                for nf in nbrs where nf != fi {
+                    if simd_dot(nSelf, faceNormals[nf]) < -0.75 {
+                        isBoundaryOrRazorFin = true
+                        break
+                    }
+                }
+                if isBoundaryOrRazorFin { break }
+            }
+
+            let isExtremeNeedle = maxE > medEdge * 7.5 && aspect > 10.0
+            let isFinSliver = isBoundaryOrRazorFin && (maxE > longEdgeCutoff || aspect > 11.0)
+            if isExtremeNeedle || isFinSliver {
+                keepTri[fi] = false
+                strippedCount += 1
+            }
+        }
+
+        var workingVerts = vertices
+        var workingTris: [SIMD3<UInt32>]
+        if strippedCount > 0 && strippedCount < triangles.count / 3 {
+            workingTris = []
+            workingTris.reserveCapacity(triangles.count - strippedCount)
+            for (fi, tri) in triangles.enumerated() where keepTri[fi] {
+                workingTris.append(tri)
+            }
+        } else {
+            workingTris = triangles
+        }
+
+        // 4. Clamp isolated protruding spike outlier vertices smoothly onto their 1-ring centroid.
+        var ringSum = [SIMD3<Float>](repeating: .zero, count: workingVerts.count)
+        var ringCount = [Int](repeating: 0, count: workingVerts.count)
+        var ringEdgeSum = [Float](repeating: 0, count: workingVerts.count)
+        for tri in workingTris {
+            let ia = Int(tri.x), ib = Int(tri.y), ic = Int(tri.z)
+            let va = workingVerts[ia], vb = workingVerts[ib], vc = workingVerts[ic]
+            let dab = simd_distance(va, vb), dbc = simd_distance(vb, vc), dca = simd_distance(vc, va)
+            ringSum[ia] += vb + vc; ringCount[ia] += 2; ringEdgeSum[ia] += dab + dca
+            ringSum[ib] += vc + va; ringCount[ib] += 2; ringEdgeSum[ib] += dab + dbc
+            ringSum[ic] += va + vb; ringCount[ic] += 2; ringEdgeSum[ic] += dbc + dca
+        }
+
+        var despikedVerts = workingVerts
+        for i in workingVerts.indices {
+            let cnt = ringCount[i]
+            guard cnt >= 4 else { continue }
+            let centroid = ringSum[i] / Float(cnt)
+            let avgEdge = ringEdgeSum[i] / Float(cnt)
+            let dist = simd_distance(workingVerts[i], centroid)
+            // A true narrow spike sticks far out from its neighbors (> 0.85 * avgEdge AND > 2.2 * medEdge).
+            if dist > max(medEdge * 2.2, avgEdge * 0.85) {
+                despikedVerts[i] = centroid
+            }
+        }
+
+        return PrintMesh(vertices: despikedVerts, triangles: workingTris, isZUp: isZUp).compacted()
+    }
+
     /// Ensures closed shells have positive (outward) signed volume by flipping triangle winding if inverted.
     func ensuringOutwardWindingIfClosed() -> PrintMesh {
         guard !isEmpty else { return self }

@@ -250,7 +250,9 @@ struct PrintMesh: Equatable, Sendable {
             .ensuringOutwardWindingIfClosed()
 
         if options.removeFloatingDebris {
-            working = working.removingFloatingIslands(minAreaFraction: 0.05)
+            working = working
+                .removingSpikesAndThinFins()
+                .removingFloatingIslands(minAreaFraction: 0.05)
         }
 
         if options.autoOrient {
@@ -276,17 +278,18 @@ struct PrintMesh: Equatable, Sendable {
             working = working.fillingHoles()
         }
 
+        // Edge-preserving Bilateral Denoise BEFORE Loop Subdivision so bumps are flattened
+        // before 4× curved subdivision locks in silky-smooth organic surfaces.
+        if options.smoothing != .off {
+            working = working.bilateralDenoised(level: options.smoothing)
+        }
+
         // Smooth Loop Subdivision + optional physical texture relief embossing.
         if options.subdivideSmooth {
             working = working.loopSubdivided()
         }
         if options.embossReliefMM > 0.02, let colorSource {
             working = working.embossingRelief(from: colorSource, strengthMM: options.embossReliefMM)
-        }
-
-        // Edge-preserving Bilateral Denoise BEFORE flat-base cut so walls get glass-smooth while creases stay crisp.
-        if options.smoothing != .off {
-            working = working.bilateralDenoised(level: options.smoothing)
         }
 
         // Guaranteed 100% watertight Marching Tetrahedra SDF remesh & optional wall-thickness hollowing.
@@ -346,6 +349,7 @@ struct PrintMesh: Equatable, Sendable {
                 fillOpenHoles: false,
                 flatBaseCutMM: 0,
                 smoothing: .off,
+                subdivideSmooth: false,
                 seatOnBuildPlate: seatOnBuildPlate
             )
         )
@@ -612,8 +616,8 @@ struct PrintMesh: Equatable, Sendable {
         try ThreeMFEncoder.encode(mesh: self, modelName: modelName, multiColor: multiColor)
     }
 
-    /// Builds flat-shaded Y-up meter preview geometry buffers (plus per-face overhang material tags)
-    /// off `@MainActor` so the UI thread never stalls on large meshes.
+    /// Builds crease-aware smooth-shaded Y-up meter preview geometry buffers (plus per-face overhang
+    /// material tags) off `@MainActor` so curved surfaces look silky-smooth while >48° edges stay crisp.
     func makePreviewMeshBuffers() throws -> PreviewMeshBuffers {
         guard !isEmpty else { throw PrintMeshError.emptyMesh }
 
@@ -621,6 +625,49 @@ struct PrintMesh: Equatable, Sendable {
         let minUp = isZUp ? bounds.min.z : bounds.min.y
         let baseToleranceUp = minUp + 0.25
         let overhangThreshold: Float = -0.70710678 // -cos(45°)
+        let creaseCosThreshold: Float = 0.6691306  // cos(48°)
+
+        let vertexCount = vertices.count
+        var yUpPositions = [SIMD3<Float>](repeating: .zero, count: vertexCount)
+        for i in 0..<vertexCount {
+            let v = vertices[i]
+            if Self.isFinite(v) {
+                yUpPositions[i] = isZUp ? SIMD3<Float>(v.x, v.z, -v.y) * 0.001 : v * 0.001
+            }
+        }
+
+        // Precompute face normals and vertex -> incident faces for crease-aware smooth normals.
+        var faceNormals = [SIMD3<Float>](repeating: SIMD3(0, 1, 0), count: triangles.count)
+        var faceAreas = [Float](repeating: 0, count: triangles.count)
+        var vertIncident = [[Int]](repeating: [], count: vertexCount)
+
+        for (fi, tri) in triangles.enumerated() {
+            let i0 = Int(tri.x), i1 = Int(tri.y), i2 = Int(tri.z)
+            guard i0 < vertexCount, i1 < vertexCount, i2 < vertexCount else { continue }
+            let p0 = yUpPositions[i0], p1 = yUpPositions[i1], p2 = yUpPositions[i2]
+            let cr = simd_cross(p1 - p0, p2 - p0)
+            let len = simd_length(cr)
+            if len.isFinite && len > 1e-12 {
+                faceNormals[fi] = cr / len
+                faceAreas[fi] = len
+            }
+            vertIncident[i0].append(fi)
+            vertIncident[i1].append(fi)
+            vertIncident[i2].append(fi)
+        }
+
+        func smoothNormal(vertexIdx: Int, faceIdx: Int) -> SIMD3<Float> {
+            let fn = faceNormals[faceIdx]
+            var acc = fn * max(faceAreas[faceIdx], 1e-9)
+            for otherFace in vertIncident[vertexIdx] where otherFace != faceIdx {
+                let on = faceNormals[otherFace]
+                if simd_dot(fn, on) >= creaseCosThreshold {
+                    acc += on * max(faceAreas[otherFace], 1e-9)
+                }
+            }
+            let len = simd_length(acc)
+            return (len.isFinite && len > 1e-12) ? (acc / len) : fn
+        }
 
         var positions: [SIMD3<Float>] = []
         var normals: [SIMD3<Float>] = []
@@ -631,33 +678,25 @@ struct PrintMesh: Equatable, Sendable {
         indices.reserveCapacity(triangles.count * 3)
         faceMaterials.reserveCapacity(triangles.count)
 
-        let vertexCount = vertices.count
-        for tri in triangles {
+        for (fi, tri) in triangles.enumerated() {
             let i0 = Int(tri.x), i1 = Int(tri.y), i2 = Int(tri.z)
             guard i0 < vertexCount, i1 < vertexCount, i2 < vertexCount else { continue }
-            let a = vertices[i0]
-            let b = vertices[i1]
-            let c = vertices[i2]
+            let a = vertices[i0], b = vertices[i1], c = vertices[i2]
             guard Self.isFinite(a), Self.isFinite(b), Self.isFinite(c) else { continue }
 
-            let p0 = isZUp ? SIMD3<Float>(a.x, a.z, -a.y) * 0.001 : a * 0.001
-            let p1 = isZUp ? SIMD3<Float>(b.x, b.z, -b.y) * 0.001 : b * 0.001
-            let p2 = isZUp ? SIMD3<Float>(c.x, c.z, -c.y) * 0.001 : c * 0.001
-
-            let rawNormal = simd_cross(p1 - p0, p2 - p0)
-            let len = simd_length(rawNormal)
-            let normal = (len.isFinite && len > 1e-12) ? (rawNormal / len) : SIMD3<Float>(0, 1, 0)
+            let p0 = yUpPositions[i0], p1 = yUpPositions[i1], p2 = yUpPositions[i2]
+            let fn = faceNormals[fi]
 
             let avgUp = isZUp ? (a.z + b.z + c.z) / 3.0 : (a.y + b.y + c.y) / 3.0
-            let isOverhang = (avgUp > baseToleranceUp) && (normal.y < overhangThreshold)
+            let isOverhang = (avgUp > baseToleranceUp) && (fn.y < overhangThreshold)
 
             let base = UInt32(positions.count)
             positions.append(p0)
             positions.append(p1)
             positions.append(p2)
-            normals.append(normal)
-            normals.append(normal)
-            normals.append(normal)
+            normals.append(smoothNormal(vertexIdx: i0, faceIdx: fi))
+            normals.append(smoothNormal(vertexIdx: i1, faceIdx: fi))
+            normals.append(smoothNormal(vertexIdx: i2, faceIdx: fi))
             indices.append(base)
             indices.append(base + 1)
             indices.append(base + 2)

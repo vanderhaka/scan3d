@@ -12,6 +12,9 @@ struct ScanPreviewView: View {
     // Viewer state
     @State private var cannotRender = false
     @State private var viewMode: PreviewMode = .textured
+    @State private var polishTexturedView = true
+    @State private var isPolishingTextured = false
+    @State private var hasPolishedTextured = false
     @State private var highlightOverhangs = true
     @State private var showBoundingBox = false
     @State private var isMeasureMode = false
@@ -36,15 +39,15 @@ struct ScanPreviewView: View {
 
     // Print prep controls
     @State private var activePreset: AutoPrintPreset? = .fdmStandard
-    @State private var resolution: PrintResolution = .toleranceMM(0.08)
-    @State private var toleranceSliderMM: Double = 0.08
+    @State private var resolution: PrintResolution = .toleranceMM(0.06)
+    @State private var toleranceSliderMM: Double = 0.06
     @State private var scalePercent: Double = 100
     @State private var removeFloatingDebris = true
     @State private var fillOpenHoles = true
     @State private var autoOrient = false
     @State private var symmetry: SymmetryMode = .none
     @State private var xyFitOffsetMM: Double = 0.0
-    @State private var subdivideSmooth = false
+    @State private var subdivideSmooth = true
     @State private var embossReliefMM: Double = 0.0
     @State private var sdfWatertight = false
     @State private var hollowEnabled = false
@@ -55,7 +58,7 @@ struct ScanPreviewView: View {
     @State private var isDraggingCutPlane = false
     @State private var cadSliceFraction: Double = 0.5
     @State private var isDraggingCADSlice = false
-    @State private var smoothing: SmoothingLevel = .light
+    @State private var smoothing: SmoothingLevel = .medium
     @State private var printerBed: PrinterBedPreset = .bambu256
     @State private var exportFormat: PrintExportFormat = .threeMF
 
@@ -361,6 +364,34 @@ struct ScanPreviewView: View {
                 }
                 .disabled(sourceMesh == nil)
 
+                if viewMode == .textured {
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.15)) {
+                            polishTexturedView.toggle()
+                        }
+                        hapticSelectionTick += 1
+                    } label: {
+                        HStack(spacing: 4) {
+                            if isPolishingTextured {
+                                ProgressView().controlSize(.mini).tint(.white)
+                            } else {
+                                Image(systemName: polishTexturedView ? "sparkles" : "cube")
+                            }
+                            Text(polishTexturedView ? "Smooth" : "Raw")
+                        }
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 7)
+                        .background(
+                            polishTexturedView ? AnyShapeStyle(.mint.opacity(0.45)) : AnyShapeStyle(.ultraThinMaterial),
+                            in: .capsule
+                        )
+                    }
+                    .disabled(!hasPolishedTextured && !isPolishingTextured)
+                    .accessibilityLabel(polishTexturedView ? "Showing smoothed textured scan" : "Showing raw textured scan")
+                }
+
                 if viewMode == .printMesh {
                     Button {
                         highlightOverhangs.toggle()
@@ -498,19 +529,36 @@ struct ScanPreviewView: View {
 
                 referenceExtentMeters = extent
                 model.position -= bounds.center
-                let texturedContainer = Entity()
-                texturedContainer.name = "TexturedModel"
-                texturedContainer.addChild(model)
-                texturedContainer.scale = SIMD3(repeating: 0.34 / extent)
-                texturedContainer.orientation = simd_quatf(angle: .pi / 8, axis: [0, 1, 0])
-                root.addChild(texturedContainer)
-                content.cameraTarget = texturedContainer
+
+                let rawContainer = Entity()
+                rawContainer.name = "TexturedModelRaw"
+                rawContainer.addChild(model)
+                rawContainer.scale = SIMD3(repeating: 0.34 / extent)
+                rawContainer.orientation = simd_quatf(angle: .pi / 8, axis: [0, 1, 0])
+                root.addChild(rawContainer)
+                content.cameraTarget = rawContainer
+
+                // Build de-spiked, bilateral-denoised, 4× Loop-subdivided textured clone in background!
+                isPolishingTextured = true
+                let polishedModel = await TexturedMeshPolisher.makePolishedClone(of: model)
+                guard !Task.isCancelled else { return }
+                let polishedContainer = Entity()
+                polishedContainer.name = "TexturedModelPolished"
+                polishedContainer.addChild(polishedModel)
+                polishedContainer.scale = SIMD3(repeating: 0.34 / extent)
+                polishedContainer.orientation = simd_quatf(angle: .pi / 8, axis: [0, 1, 0])
+                polishedContainer.isEnabled = (viewMode == .textured && polishTexturedView)
+                rawContainer.isEnabled = (viewMode == .textured && !polishTexturedView)
+                root.addChild(polishedContainer)
+                isPolishingTextured = false
+                hasPolishedTextured = true
             } catch {
                 if !Task.isCancelled { cannotRender = true }
             }
         } update: { content in
             guard let root = content.entities.first(where: { $0.name == "PreviewRoot" }) else { return }
-            let textured = root.children.first(where: { $0.name == "TexturedModel" })
+            let texturedRaw = root.children.first(where: { $0.name == "TexturedModelRaw" })
+            let texturedPolished = root.children.first(where: { $0.name == "TexturedModelPolished" })
             let existingPlate = content.entities.first(where: { $0.name.hasPrefix("BuildPlate") })
             let cutPlane = content.entities.first(where: { $0.name == "LiveCutPlane" })
             let existingPrint = root.children.first(where: { $0.name.hasPrefix("PrintMesh-") })
@@ -519,7 +567,9 @@ struct ScanPreviewView: View {
 
             switch viewMode {
             case .textured:
-                textured?.isEnabled = true
+                let showPolished = polishTexturedView && texturedPolished != nil
+                texturedPolished?.isEnabled = showPolished
+                texturedRaw?.isEnabled = !showPolished
                 existingPlate?.isEnabled = false
                 existingPrint?.isEnabled = false
                 existingBox?.isEnabled = false
@@ -527,7 +577,8 @@ struct ScanPreviewView: View {
                 cutPlane?.isEnabled = false
 
             case .printMesh:
-                textured?.isEnabled = false
+                texturedRaw?.isEnabled = false
+                texturedPolished?.isEnabled = false
 
                 let plateScale = lockedPlateScale
                 let currentHeightM = (diagnostics?.dimensionsMM.z ?? 50.0) * plateScale
@@ -1526,6 +1577,7 @@ struct ScanPreviewView: View {
         }
         removeFloatingDebris = preset.removeFloatingDebris
         fillOpenHoles = preset.fillOpenHoles
+        subdivideSmooth = preset.subdivideSmooth
         smoothing = preset.smoothing
         hapticSelectionTick += 1
     }
