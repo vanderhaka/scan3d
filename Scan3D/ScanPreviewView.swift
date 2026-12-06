@@ -352,10 +352,12 @@ struct ScanPreviewView: View {
                     }
                     hapticSelectionTick += 1
                 } label: {
-                    Label(viewMode.title, systemImage: viewMode == .textured ? "paintpalette" : "cube.fill")
+                    Label(viewMode == .textured ? "Textured" : "Mesh", systemImage: viewMode == .textured ? "paintpalette" : "cube.fill")
                         .font(.caption.weight(.semibold))
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
                         .foregroundStyle(.white)
-                        .padding(.horizontal, 11)
+                        .padding(.horizontal, 10)
                         .padding(.vertical, 7)
                         .background(
                             viewMode == .printMesh ? AnyShapeStyle(.tint.opacity(0.85)) : AnyShapeStyle(.ultraThinMaterial),
@@ -399,6 +401,8 @@ struct ScanPreviewView: View {
                     } label: {
                         Label("45°", systemImage: "exclamationmark.triangle.fill")
                             .font(.caption.weight(.semibold))
+                            .lineLimit(1)
+                            .fixedSize(horizontal: true, vertical: false)
                             .foregroundStyle(.white)
                             .padding(.horizontal, 9)
                             .padding(.vertical, 7)
