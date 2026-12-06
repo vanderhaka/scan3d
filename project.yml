@@ -1,0 +1,63 @@
+name: Scan3D
+options:
+  deploymentTarget:
+    iOS: "18.0"
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Scan3D:
+    type: application
+    platform: iOS
+    sources:
+      - path: Scan3D
+        excludes:
+          - "Vendor/meshoptimizer/meshoptimizer.h"
+          - "Vendor/meshoptimizer/MeshOptimizerBridge.h"
+          - "Vendor/GeometryEngine/PrintGeometryEngine.h"
+      - path: Scan3D/Vendor/meshoptimizer/LICENSE.md
+        buildPhase: resources
+    dependencies:
+      - sdk: libz.tbd
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_OBJC_BRIDGING_HEADER: Scan3D/Scan3D-Bridging-Header.h
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        GCC_OPTIMIZATION_LEVEL: 3
+        INFOPLIST_KEY_CFBundleDisplayName: 3D Scan
+        INFOPLIST_KEY_NSCameraUsageDescription: 3D Scan uses the camera to take photos of your object and build its 3D model on this device.
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        INFOPLIST_KEY_UIRequiresFullScreen: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  Scan3DTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Scan3DTests
+    dependencies:
+      - target: Scan3D
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(PRODUCT_BUNDLE_IDENTIFIER).tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Scan3D:
+    build:
+      targets:
+        Scan3D: all
+        Scan3DTests: [test]
+    test:
+      targets:
+        - Scan3DTests

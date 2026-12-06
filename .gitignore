@@ -1,0 +1,21 @@
+# macOS & Xcode
+.DS_Store
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager (MacReconstruct CLI)
+.build/
+Tools/MacReconstruct/.build/
+Tools/MacReconstruct/.swiftpm/
+
+# Local developer signing overrides (never commit personal Team ID)
+Config/Local.xcconfig

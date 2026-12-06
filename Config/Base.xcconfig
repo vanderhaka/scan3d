@@ -1,0 +1,5 @@
+// Shared project defaults. Copy Config/Local.xcconfig.example to Config/Local.xcconfig
+// to configure your own Apple Developer Team ID and bundle identifier locally.
+PRODUCT_BUNDLE_IDENTIFIER = com.example.scan3d
+
+#include? "Local.xcconfig"

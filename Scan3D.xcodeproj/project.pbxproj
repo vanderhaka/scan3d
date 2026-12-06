@@ -1,0 +1,595 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0E24057767B45E34BACFD772 /* MeshOptimizerBridge.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2CAD2FEC191EF1F8881080D0 /* MeshOptimizerBridge.cpp */; };
+		12161F0466BD689142809548 /* FrameCurator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AEDC2A05A1D620AC6B4BA64 /* FrameCurator.swift */; };
+		170FE7A1F80B6BC8A1D00B5B /* ScanLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C32E0E71C35BA94E2F3E67A /* ScanLibraryTests.swift */; };
+		21371218465E7B2C51C47786 /* ARQuickLookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03CD850A0DD6A3C003ACA6C1 /* ARQuickLookView.swift */; };
+		2429DBB696249701C954E756 /* PrintMeshTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E4A13C2D141221A911B69EB /* PrintMeshTests.swift */; };
+		2BF9AF4E8088A338A5712E8D /* ThreeMFEncoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEF67FABC1FB25F6BE8B6BBF /* ThreeMFEncoder.swift */; };
+		2D09C175148E5C71AE3210A5 /* TSDFVolumeEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 196CA439C9E0E8179A0BB50C /* TSDFVolumeEngine.swift */; };
+		31DAB13F0595080A66CFA3BD /* ObjectScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F626FB4F7497FB2384143AF4 /* ObjectScanView.swift */; };
+		38FF6AF639AA9D64C55EA561 /* ScanLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCC39C31D8EF2FE1EAAA7674 /* ScanLibrary.swift */; };
+		3DC77605BC121FC6CC408BF0 /* Scan3DApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 580719272048DD6185A1B044 /* Scan3DApp.swift */; };
+		54177EC942578184257412FC /* AppleObjectCapture-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 089C9622C341DA8818852373 /* AppleObjectCapture-LICENSE.txt */; };
+		546098EF0805584CB1DD4A0B /* PrintMeshMakerTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = B29519E1E97BB33C7A5B1263 /* PrintMeshMakerTools.swift */; };
+		63E78102C11383B1731B7247 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A9DE36567A4D093ACFB5C2D2 /* Assets.xcassets */; };
+		642020D22526A0903531A936 /* allocator.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 308C5E06033729DF05879DC7 /* allocator.cpp */; };
+		8137F932139763BB1EB6B86F /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = A34C21299C29DB99400160BB /* libz.tbd */; };
+		88C036F571AA0184B4E47860 /* ScanPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6659A8A6250F2B4B0C2767C /* ScanPreviewView.swift */; };
+		8ACC19084A363405A9867A82 /* LiDARMeshScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A494AC93B263D776FDA4ED6 /* LiDARMeshScanView.swift */; };
+		8C4DB9A45D0E7B54E50B9C28 /* simplifier.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 8E8165509A2398B997305F7E /* simplifier.cpp */; };
+		8E4D9791DD85B7429F625600 /* TextureColorSampler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3705A551FFB331BBD08068A8 /* TextureColorSampler.swift */; };
+		99AEA66C075C4B49EC8001BB /* PrintGeometryEngine.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B94CF7AC04236989D9B58806 /* PrintGeometryEngine.cpp */; };
+		A53E8DB471207AD2A05936AE /* ScanLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D34E80A15F12FC4A7ED5FC18 /* ScanLibraryView.swift */; };
+		B6F679696A9DA959E974C91F /* CaptureMotionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96C377AFBF42E552245CD846 /* CaptureMotionEngine.swift */; };
+		BAA3FFA00F2914F40847AE43 /* ScanResolution.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED7877D34FB6D87EB753F43D /* ScanResolution.swift */; };
+		C7ECC1FA935D41127666AEE5 /* LICENSE.md in Resources */ = {isa = PBXBuildFile; fileRef = 8E51D8DC1B062339A53B70C2 /* LICENSE.md */; };
+		C9C4BFCDC40C7FC7C00BA319 /* ScanActionStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 067D2744CB1C172847FECC19 /* ScanActionStyle.swift */; };
+		CFD852F9FD2C7AF923D0EC9A /* PrintMeshRepair.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE05E12914F7B981E0D9C014 /* PrintMeshRepair.swift */; };
+		D3A9B01B80F5BDA82923A65C /* PrintMesh.swift in Sources */ = {isa = PBXBuildFile; fileRef = D31C9D45D3B4D02FD528689F /* PrintMesh.swift */; };
+		D693EA73D62C2BEC0037A91A /* ScannerAlgorithmTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03AC8F07081675931F9424EC /* ScannerAlgorithmTests.swift */; };
+		D8A57EF9E73CF648612564FF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1C35DEC85FD99261AFAAAEA7 /* PrivacyInfo.xcprivacy */; };
+		FAA37B483AAFCDAAED77E9FD /* PrintMeshAdvanced.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EB687BBD785B2F0F50B044D /* PrintMeshAdvanced.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E587E8AE4C1D50B7138474F9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4E45F99E0C76FCECA96CD083 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D2CB76BD9444AA3A0BFBB6B7;
+			remoteInfo = Scan3D;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		03AC8F07081675931F9424EC /* ScannerAlgorithmTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerAlgorithmTests.swift; sourceTree = "<group>"; };
+		03CD850A0DD6A3C003ACA6C1 /* ARQuickLookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARQuickLookView.swift; sourceTree = "<group>"; };
+		067D2744CB1C172847FECC19 /* ScanActionStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanActionStyle.swift; sourceTree = "<group>"; };
+		089C9622C341DA8818852373 /* AppleObjectCapture-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "AppleObjectCapture-LICENSE.txt"; sourceTree = "<group>"; };
+		12915111CC51BFBF513A8026 /* Scan3D-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Scan3D-Bridging-Header.h"; sourceTree = "<group>"; };
+		196CA439C9E0E8179A0BB50C /* TSDFVolumeEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TSDFVolumeEngine.swift; sourceTree = "<group>"; };
+		1AEDC2A05A1D620AC6B4BA64 /* FrameCurator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameCurator.swift; sourceTree = "<group>"; };
+		1C35DEC85FD99261AFAAAEA7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		2CAD2FEC191EF1F8881080D0 /* MeshOptimizerBridge.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MeshOptimizerBridge.cpp; sourceTree = "<group>"; };
+		308C5E06033729DF05879DC7 /* allocator.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = allocator.cpp; sourceTree = "<group>"; };
+		3705A551FFB331BBD08068A8 /* TextureColorSampler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextureColorSampler.swift; sourceTree = "<group>"; };
+		3940376BC93BE48E10FA1BA2 /* Scan3D.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Scan3D.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A494AC93B263D776FDA4ED6 /* LiDARMeshScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiDARMeshScanView.swift; sourceTree = "<group>"; };
+		3EB687BBD785B2F0F50B044D /* PrintMeshAdvanced.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintMeshAdvanced.swift; sourceTree = "<group>"; };
+		580719272048DD6185A1B044 /* Scan3DApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scan3DApp.swift; sourceTree = "<group>"; };
+		8C32E0E71C35BA94E2F3E67A /* ScanLibraryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanLibraryTests.swift; sourceTree = "<group>"; };
+		8E51D8DC1B062339A53B70C2 /* LICENSE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = LICENSE.md; sourceTree = "<group>"; };
+		8E8165509A2398B997305F7E /* simplifier.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = simplifier.cpp; sourceTree = "<group>"; };
+		96C377AFBF42E552245CD846 /* CaptureMotionEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureMotionEngine.swift; sourceTree = "<group>"; };
+		99C2930D870D8BE6BF80DF60 /* Scan3DTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = Scan3DTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9E4A13C2D141221A911B69EB /* PrintMeshTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintMeshTests.swift; sourceTree = "<group>"; };
+		A34C21299C29DB99400160BB /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
+		A9DE36567A4D093ACFB5C2D2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AEF67FABC1FB25F6BE8B6BBF /* ThreeMFEncoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreeMFEncoder.swift; sourceTree = "<group>"; };
+		B29519E1E97BB33C7A5B1263 /* PrintMeshMakerTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintMeshMakerTools.swift; sourceTree = "<group>"; };
+		B2A53FFAD87306C603323917 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		B94CF7AC04236989D9B58806 /* PrintGeometryEngine.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PrintGeometryEngine.cpp; sourceTree = "<group>"; };
+		BCC39C31D8EF2FE1EAAA7674 /* ScanLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanLibrary.swift; sourceTree = "<group>"; };
+		BE03A2D81DA41A1247DA4EF6 /* Scan3D.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Scan3D.entitlements; sourceTree = "<group>"; };
+		CE05E12914F7B981E0D9C014 /* PrintMeshRepair.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintMeshRepair.swift; sourceTree = "<group>"; };
+		D31C9D45D3B4D02FD528689F /* PrintMesh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintMesh.swift; sourceTree = "<group>"; };
+		D34E80A15F12FC4A7ED5FC18 /* ScanLibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanLibraryView.swift; sourceTree = "<group>"; };
+		ED7877D34FB6D87EB753F43D /* ScanResolution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanResolution.swift; sourceTree = "<group>"; };
+		F626FB4F7497FB2384143AF4 /* ObjectScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObjectScanView.swift; sourceTree = "<group>"; };
+		F6659A8A6250F2B4B0C2767C /* ScanPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanPreviewView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		47389C6693F53C385528E87C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8137F932139763BB1EB6B86F /* libz.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		07A9DE72A15155E208953A12 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				B2A53FFAD87306C603323917 /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		71A5A14FF7EC3D44794D2F2F /* Scan3D */ = {
+			isa = PBXGroup;
+			children = (
+				089C9622C341DA8818852373 /* AppleObjectCapture-LICENSE.txt */,
+				03CD850A0DD6A3C003ACA6C1 /* ARQuickLookView.swift */,
+				A9DE36567A4D093ACFB5C2D2 /* Assets.xcassets */,
+				96C377AFBF42E552245CD846 /* CaptureMotionEngine.swift */,
+				1AEDC2A05A1D620AC6B4BA64 /* FrameCurator.swift */,
+				3A494AC93B263D776FDA4ED6 /* LiDARMeshScanView.swift */,
+				F626FB4F7497FB2384143AF4 /* ObjectScanView.swift */,
+				D31C9D45D3B4D02FD528689F /* PrintMesh.swift */,
+				3EB687BBD785B2F0F50B044D /* PrintMeshAdvanced.swift */,
+				B29519E1E97BB33C7A5B1263 /* PrintMeshMakerTools.swift */,
+				CE05E12914F7B981E0D9C014 /* PrintMeshRepair.swift */,
+				1C35DEC85FD99261AFAAAEA7 /* PrivacyInfo.xcprivacy */,
+				12915111CC51BFBF513A8026 /* Scan3D-Bridging-Header.h */,
+				BE03A2D81DA41A1247DA4EF6 /* Scan3D.entitlements */,
+				580719272048DD6185A1B044 /* Scan3DApp.swift */,
+				067D2744CB1C172847FECC19 /* ScanActionStyle.swift */,
+				BCC39C31D8EF2FE1EAAA7674 /* ScanLibrary.swift */,
+				D34E80A15F12FC4A7ED5FC18 /* ScanLibraryView.swift */,
+				F6659A8A6250F2B4B0C2767C /* ScanPreviewView.swift */,
+				ED7877D34FB6D87EB753F43D /* ScanResolution.swift */,
+				3705A551FFB331BBD08068A8 /* TextureColorSampler.swift */,
+				AEF67FABC1FB25F6BE8B6BBF /* ThreeMFEncoder.swift */,
+				196CA439C9E0E8179A0BB50C /* TSDFVolumeEngine.swift */,
+				9B0BB97F0CA8D4938237F072 /* Vendor */,
+			);
+			path = Scan3D;
+			sourceTree = "<group>";
+		};
+		849B77D50A663B6562016C87 /* Scan3DTests */ = {
+			isa = PBXGroup;
+			children = (
+				9E4A13C2D141221A911B69EB /* PrintMeshTests.swift */,
+				8C32E0E71C35BA94E2F3E67A /* ScanLibraryTests.swift */,
+				03AC8F07081675931F9424EC /* ScannerAlgorithmTests.swift */,
+			);
+			path = Scan3DTests;
+			sourceTree = "<group>";
+		};
+		89F84F3693B4E356E4E95B60 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3940376BC93BE48E10FA1BA2 /* Scan3D.app */,
+				99C2930D870D8BE6BF80DF60 /* Scan3DTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9B0BB97F0CA8D4938237F072 /* Vendor */ = {
+			isa = PBXGroup;
+			children = (
+				A6BB010A87F3B4151D74EE3A /* GeometryEngine */,
+				EDA945CE2B947875B2EF59E5 /* meshoptimizer */,
+			);
+			path = Vendor;
+			sourceTree = "<group>";
+		};
+		A6BB010A87F3B4151D74EE3A /* GeometryEngine */ = {
+			isa = PBXGroup;
+			children = (
+				B94CF7AC04236989D9B58806 /* PrintGeometryEngine.cpp */,
+			);
+			path = GeometryEngine;
+			sourceTree = "<group>";
+		};
+		B35A1B1C945F895F4231E7C9 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A34C21299C29DB99400160BB /* libz.tbd */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E2272B1970064F023FEDC33A = {
+			isa = PBXGroup;
+			children = (
+				07A9DE72A15155E208953A12 /* Config */,
+				71A5A14FF7EC3D44794D2F2F /* Scan3D */,
+				849B77D50A663B6562016C87 /* Scan3DTests */,
+				B35A1B1C945F895F4231E7C9 /* Frameworks */,
+				89F84F3693B4E356E4E95B60 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EDA945CE2B947875B2EF59E5 /* meshoptimizer */ = {
+			isa = PBXGroup;
+			children = (
+				308C5E06033729DF05879DC7 /* allocator.cpp */,
+				8E51D8DC1B062339A53B70C2 /* LICENSE.md */,
+				2CAD2FEC191EF1F8881080D0 /* MeshOptimizerBridge.cpp */,
+				8E8165509A2398B997305F7E /* simplifier.cpp */,
+			);
+			path = meshoptimizer;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1EB6413B304D7839DD4D8987 /* Scan3DTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 51F1A8312FCDDB95E5F6E615 /* Build configuration list for PBXNativeTarget "Scan3DTests" */;
+			buildPhases = (
+				7B508988C935D8C051617667 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B869825965B3AE07C522B478 /* PBXTargetDependency */,
+			);
+			name = Scan3DTests;
+			packageProductDependencies = (
+			);
+			productName = Scan3DTests;
+			productReference = 99C2930D870D8BE6BF80DF60 /* Scan3DTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D2CB76BD9444AA3A0BFBB6B7 /* Scan3D */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 364A63F236744D8E34A2040F /* Build configuration list for PBXNativeTarget "Scan3D" */;
+			buildPhases = (
+				35257269BE1E5E93F157896A /* Sources */,
+				D4030509896EE18C06E3E423 /* Resources */,
+				47389C6693F53C385528E87C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Scan3D;
+			packageProductDependencies = (
+			);
+			productName = Scan3D;
+			productReference = 3940376BC93BE48E10FA1BA2 /* Scan3D.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4E45F99E0C76FCECA96CD083 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					1EB6413B304D7839DD4D8987 = {
+						ProvisioningStyle = Automatic;
+					};
+					D2CB76BD9444AA3A0BFBB6B7 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = DEE9C4D4D9CEB025954869F3 /* Build configuration list for PBXProject "Scan3D" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E2272B1970064F023FEDC33A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 89F84F3693B4E356E4E95B60 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D2CB76BD9444AA3A0BFBB6B7 /* Scan3D */,
+				1EB6413B304D7839DD4D8987 /* Scan3DTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D4030509896EE18C06E3E423 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54177EC942578184257412FC /* AppleObjectCapture-LICENSE.txt in Resources */,
+				63E78102C11383B1731B7247 /* Assets.xcassets in Resources */,
+				C7ECC1FA935D41127666AEE5 /* LICENSE.md in Resources */,
+				D8A57EF9E73CF648612564FF /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		35257269BE1E5E93F157896A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				21371218465E7B2C51C47786 /* ARQuickLookView.swift in Sources */,
+				B6F679696A9DA959E974C91F /* CaptureMotionEngine.swift in Sources */,
+				12161F0466BD689142809548 /* FrameCurator.swift in Sources */,
+				8ACC19084A363405A9867A82 /* LiDARMeshScanView.swift in Sources */,
+				0E24057767B45E34BACFD772 /* MeshOptimizerBridge.cpp in Sources */,
+				31DAB13F0595080A66CFA3BD /* ObjectScanView.swift in Sources */,
+				99AEA66C075C4B49EC8001BB /* PrintGeometryEngine.cpp in Sources */,
+				D3A9B01B80F5BDA82923A65C /* PrintMesh.swift in Sources */,
+				FAA37B483AAFCDAAED77E9FD /* PrintMeshAdvanced.swift in Sources */,
+				546098EF0805584CB1DD4A0B /* PrintMeshMakerTools.swift in Sources */,
+				CFD852F9FD2C7AF923D0EC9A /* PrintMeshRepair.swift in Sources */,
+				3DC77605BC121FC6CC408BF0 /* Scan3DApp.swift in Sources */,
+				C9C4BFCDC40C7FC7C00BA319 /* ScanActionStyle.swift in Sources */,
+				38FF6AF639AA9D64C55EA561 /* ScanLibrary.swift in Sources */,
+				A53E8DB471207AD2A05936AE /* ScanLibraryView.swift in Sources */,
+				88C036F571AA0184B4E47860 /* ScanPreviewView.swift in Sources */,
+				BAA3FFA00F2914F40847AE43 /* ScanResolution.swift in Sources */,
+				2D09C175148E5C71AE3210A5 /* TSDFVolumeEngine.swift in Sources */,
+				8E4D9791DD85B7429F625600 /* TextureColorSampler.swift in Sources */,
+				2BF9AF4E8088A338A5712E8D /* ThreeMFEncoder.swift in Sources */,
+				642020D22526A0903531A936 /* allocator.cpp in Sources */,
+				8C4DB9A45D0E7B54E50B9C28 /* simplifier.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7B508988C935D8C051617667 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2429DBB696249701C954E756 /* PrintMeshTests.swift in Sources */,
+				170FE7A1F80B6BC8A1D00B5B /* ScanLibraryTests.swift in Sources */,
+				D693EA73D62C2BEC0037A91A /* ScannerAlgorithmTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B869825965B3AE07C522B478 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D2CB76BD9444AA3A0BFBB6B7 /* Scan3D */;
+			targetProxy = E587E8AE4C1D50B7138474F9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		00121DE6D54524029885F618 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GCC_OPTIMIZATION_LEVEL = 3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "3D Scan";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "3D Scan uses the camera to take photos of your object and build its 3D model on this device.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "Scan3D/Scan3D-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		134447E320AB0075C7B930DE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Scan3D.app/Scan3D";
+			};
+			name = Debug;
+		};
+		18810EB34044043E9C9AB36A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B2A53FFAD87306C603323917 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		543B662ADABA548F978CC848 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B2A53FFAD87306C603323917 /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		6C644776B3C9512515D76545 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(PRODUCT_BUNDLE_IDENTIFIER).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Scan3D.app/Scan3D";
+			};
+			name = Release;
+		};
+		A1ECAA91F1B53D9EA102CC17 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GCC_OPTIMIZATION_LEVEL = 3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "3D Scan";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "3D Scan uses the camera to take photos of your object and build its 3D model on this device.";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = "Scan3D/Scan3D-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		364A63F236744D8E34A2040F /* Build configuration list for PBXNativeTarget "Scan3D" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				00121DE6D54524029885F618 /* Debug */,
+				A1ECAA91F1B53D9EA102CC17 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		51F1A8312FCDDB95E5F6E615 /* Build configuration list for PBXNativeTarget "Scan3DTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				134447E320AB0075C7B930DE /* Debug */,
+				6C644776B3C9512515D76545 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DEE9C4D4D9CEB025954869F3 /* Build configuration list for PBXProject "Scan3D" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				18810EB34044043E9C9AB36A /* Debug */,
+				543B662ADABA548F978CC848 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4E45F99E0C76FCECA96CD083 /* Project object */;
+}
